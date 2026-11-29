@@ -1,11 +1,9 @@
 // src/pages/Home.jsx
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
 import SaleCategories  from '../components/SaleCategories';
-import SignupOffer from '../components/TopOffersDrawer';
 import FilterDrawer from '../components/Filter';
 
 import { useSelector, useDispatch } from 'react-redux';
-import {useEffect} from 'react'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { fetchProducts,addToCart } from '../redux/slices/productslice';
 // import { fetchProducts,addToCart } from '../redux/slices/productSlice';
@@ -14,14 +12,10 @@ import { fetchProducts,addToCart } from '../redux/slices/productslice';
 
 const Outlet = () => {
   const dispatch = useDispatch();
-  const { items, cart, error } = useSelector((state) => state.products);
-  const [addItem,setAddItem] = useState({})
+  const { items, status, error } = useSelector((state) => state.products);
 
   useEffect(() => {
-   
-      dispatch(fetchProducts()); // Dispatch the thunk to fetch products
-     
-     console.log(cart)
+    dispatch(fetchProducts());
   }, [dispatch]);
  
   const handleAddItem = (product) => {
@@ -38,6 +32,18 @@ const Outlet = () => {
         <FilterDrawer/>
       </div>
       <hr/>
+      {(status === 'idle' || status === 'loading') && (
+        <p role="status">Loading products…</p>
+      )}
+      {status === 'failed' && (
+        <div>
+          <p role="alert">{error || 'Could not load products.'}</p>
+          <button type="button" onClick={() => dispatch(fetchProducts())}>Try again</button>
+        </div>
+      )}
+      {status === 'succeeded' && items.length === 0 && (
+        <p role="status">No products are available.</p>
+      )}
       <div className='all-products'>
       <div className='all-products-maincont'>
         {items.map((item)=>{
