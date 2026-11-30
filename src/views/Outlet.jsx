@@ -49,17 +49,12 @@ const Outlet = () => {
         {items.map((item)=>{
           return(
             <div className='item-img-container' key={item.id}>
-              <img src={item.image} className='itemimg'/>
+              <img src={item.image} alt="" className='itemimg'/>
               <div className='product-content'>
-              <p className='price-red'>${item.price}</p>
-              <div className='make-flex'>  <p className='original-price'>${Math.floor(item.price+item.price*0.3)}</p>
-              
-              <span>: -30%  Original price</span>
-              </div>
+              <p className='price-red'>${item.price.toFixed(2)}</p>
               <br/>
               <span className='item-cat'>{item.category.toUpperCase()}</span>
-              <p>{item.title.slice(0,10)}</p>
-              <p>{Math.floor(Math.random()*10)+1} colors</p>
+              <p>{item.title}</p>
             
                 <button className='addToCartBtn dropdown-cont ' onClick={(e)=>handleAddItem(item)} >Add to Cart  &nbsp; <ArrowForwardIcon/></button>
               
