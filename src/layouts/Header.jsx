@@ -49,8 +49,9 @@ const Header = () => {
             
             
           </div>
-          <Link to="/cart"> <button className="cart-mobile"><LocalMallIcon/></button>
-            </Link>
+          <Link to="/cart" className="cart-mobile" aria-label="View shopping bag">
+            <LocalMallIcon aria-hidden="true" />
+          </Link>
           
         </div>
 
@@ -69,7 +70,8 @@ const Header = () => {
             <div className="search-cart-container">
             <button className="search-button"><PersonOutlineIcon/></button>
             <button className="search-button"><FavoriteBorderIcon/></button>
-            <Link to="/cart"> <button className="search-button"><LocalMallIcon/></button>
+            <Link to="/cart" className="search-button" aria-label="View shopping bag">
+              <LocalMallIcon aria-hidden="true" />
             </Link>
             </div>
           </div>
