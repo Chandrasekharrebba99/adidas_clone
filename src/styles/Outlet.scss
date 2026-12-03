@@ -204,6 +204,11 @@
     align-items: center;
     padding: 20px;
     .cross-btn{
+        display: inline-flex;
+        align-items: center;
+        background: transparent;
+        border: 0;
+        padding: 4px;
         cursor: pointer;
     }
 }

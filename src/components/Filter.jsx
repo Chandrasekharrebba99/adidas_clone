@@ -21,8 +21,8 @@ const FilterDrawer = () => {
   return (
     <div>
       {/* Button to open the drawer */}
-      <button className='filter-btn' onClick={toggleDrawer(true)}>
-        FILTER&nbsp; &&nbsp; SORT &nbsp; <TuneIcon/>
+      <button type="button" className='filter-btn' onClick={toggleDrawer(true)}>
+        FILTER&nbsp; &amp;&nbsp; SORT &nbsp; <TuneIcon aria-hidden="true" />
       </button>
 
       {/* Right-side drawer */}
@@ -43,7 +43,9 @@ const FilterDrawer = () => {
           <h3>Filter & Sort </h3>
           </div>
 
-          <CloseIcon onClick={toggleDrawer(false)} className='cross-btn'/>
+          <button type="button" onClick={toggleDrawer(false)} className='cross-btn' aria-label="Close filter and sort">
+            <CloseIcon aria-hidden="true" />
+          </button>
 
           </div>
          
