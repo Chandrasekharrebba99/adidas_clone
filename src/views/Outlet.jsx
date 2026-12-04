@@ -1,5 +1,5 @@
 // src/pages/Home.jsx
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import SaleCategories  from '../components/SaleCategories';
 import FilterDrawer from '../components/Filter';
 
@@ -13,6 +13,15 @@ import { fetchProducts,addToCart } from '../redux/slices/productslice';
 const Outlet = () => {
   const dispatch = useDispatch();
   const { items, status, error } = useSelector((state) => state.products);
+  const [category, setCategory] = useState('');
+  const [sortOrder, setSortOrder] = useState('');
+
+  const categories = [...new Set(items.map((item) => item.category))].sort();
+  const visibleItems = items.filter((item) => !category || item.category === category);
+  if (sortOrder) {
+    const direction = sortOrder === 'ascending' ? 1 : -1;
+    visibleItems.sort((first, second) => direction * (first.price - second.price));
+  }
 
   useEffect(() => {
     dispatch(fetchProducts());
@@ -29,7 +38,13 @@ const Outlet = () => {
     <div>
       <div className='FilterContent'>
         
-        <FilterDrawer/>
+        <FilterDrawer
+          categories={categories}
+          category={category}
+          setCategory={setCategory}
+          sortOrder={sortOrder}
+          setSortOrder={setSortOrder}
+        />
       </div>
       <hr/>
       {(status === 'idle' || status === 'loading') && (
@@ -44,9 +59,12 @@ const Outlet = () => {
       {status === 'succeeded' && items.length === 0 && (
         <p role="status">No products are available.</p>
       )}
+      {status === 'succeeded' && items.length > 0 && visibleItems.length === 0 && (
+        <p role="status">No products match this category.</p>
+      )}
       <div className='all-products'>
       <div className='all-products-maincont'>
-        {items.map((item)=>{
+        {visibleItems.map((item)=>{
           return(
             <div className='item-img-container' key={item.id}>
               <img src={item.image} alt="" className='itemimg'/>
