@@ -1,6 +1,6 @@
 // src/App.jsx
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route,Navigate  } from 'react-router-dom';
+import { BrowserRouter as Router, Link, Navigate, Route, Routes } from 'react-router-dom';
 import Header from './layouts/Header';
 import Outlet from './views/Outlet';
 import'./index.css'
@@ -37,9 +37,15 @@ const App = () => {
    
 
       <Routes>
-        <Route path="/" element={<Navigate to="/outlet" />} />
+        <Route path="/" element={<Navigate to="/outlet" replace />} />
         <Route path="/outlet" element={<Outlet />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="*" element={
+          <main>
+            <h1>Page not found</h1>
+            <Link to="/outlet">Browse outlet products</Link>
+          </main>
+        } />
       
       </Routes>
       <Footer/>
