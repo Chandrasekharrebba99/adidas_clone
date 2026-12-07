@@ -1,5 +1,5 @@
 // src/App.jsx
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { BrowserRouter as Router, Link, Navigate, Route, Routes } from 'react-router-dom';
 import Header from './layouts/Header';
 import Outlet from './views/Outlet';
@@ -10,19 +10,16 @@ import Footer from './layouts/Footer';
 
 // import Outlet from './pages/Outlet';
 const App = () => {
+  const navbarRef = useRef(null);
 
-  
   useEffect(() => {
+    const navbar = navbarRef.current;
     const handleScroll = () => {
-      const navbar = document.querySelector('.navbar');
-      if (window.scrollY > 50) {
-        navbar.classList.add('fade-down');
-      } else {
-        navbar.classList.remove('fade-down');
-      }
+      navbar.classList.toggle('fade-down', window.scrollY > 50);
     };
 
     window.addEventListener('scroll', handleScroll);
+    handleScroll();
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -30,7 +27,7 @@ const App = () => {
   }, []);
   return (
     <Router>
-      <div className='navbar'>  
+      <div className='navbar' ref={navbarRef}>
          <SignupOffer/>
           <Header />
       </div>
