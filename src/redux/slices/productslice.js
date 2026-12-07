@@ -4,9 +4,12 @@ import axios from 'axios';
 
 export const fetchProducts = createAsyncThunk(
   'products/fetchProducts',
-  async () => {
-    const response = await axios.get('https://fakestoreapi.com/products/');
-    return response.data; 
+  async (_, { signal }) => {
+    const response = await axios.get('https://fakestoreapi.com/products/', { signal });
+    if (!Array.isArray(response.data)) {
+      throw new Error('The product catalog returned an unexpected response.');
+    }
+    return response.data;
   }
 );
 // https://dummyjson.com/products
