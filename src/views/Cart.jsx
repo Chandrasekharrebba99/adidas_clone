@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { addToCart,removeFromCart } from '../redux/slices/productslice';
+import { removeFromCart } from '../redux/slices/productslice';
 import '../styles/Cart.scss';
 import ArrowRightAltIcon from '@mui/icons-material/ArrowRightAlt';
 import { Link } from 'react-router-dom';
@@ -46,7 +46,9 @@ const Cart = ()=>{
                     <div> 
                          <h3>{item.title}</h3>
                          <p>{item.description.slice(0,15)}</p>
-                    <p>{item.price}</p>
+                    <p>Quantity: {item.quantity}</p>
+                    <p>Unit price: ${item.price.toFixed(2)}</p>
+                    <p>Subtotal: ${(item.price * item.quantity).toFixed(2)}</p>
                     <button
                         type='button'
                         aria-label={`Remove ${item.title} from your bag`}
