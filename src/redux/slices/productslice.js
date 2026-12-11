@@ -36,6 +36,13 @@ const productSlice = createSlice({
       }
     },
     
+    decreaseQuantity: (state, action) => {
+      const product = state.cart.find(item => item.id === action.payload);
+      if (product && product.quantity > 1) {
+        product.quantity -= 1;
+      }
+    },
+
     // Remove a product from the cart
     removeFromCart: (state, action) => {
       const productId = action.payload;
@@ -66,6 +73,6 @@ const productSlice = createSlice({
       });
   },
 });
-export const { addToCart, removeFromCart, clearCart } = productSlice.actions;
+export const { addToCart, decreaseQuantity, removeFromCart, clearCart } = productSlice.actions;
 
 export default productSlice.reducer;

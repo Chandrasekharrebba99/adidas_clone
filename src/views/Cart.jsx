@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { removeFromCart } from '../redux/slices/productslice';
+import { addToCart, decreaseQuantity, removeFromCart } from '../redux/slices/productslice';
 import '../styles/Cart.scss';
 import ArrowRightAltIcon from '@mui/icons-material/ArrowRightAlt';
 import { Link } from 'react-router-dom';
@@ -46,7 +46,11 @@ const Cart = ()=>{
                     <div> 
                          <h3>{item.title}</h3>
                          <p>{item.description.slice(0,15)}</p>
-                    <p>Quantity: {item.quantity}</p>
+                    <div role="group" aria-label={`Quantity for ${item.title}`}>
+                        <button type="button" disabled={item.quantity <= 1} aria-label={`Decrease quantity of ${item.title}`} onClick={() => dispatch(decreaseQuantity(item.id))}>−</button>
+                        <span aria-live="polite"> {item.quantity} </span>
+                        <button type="button" aria-label={`Increase quantity of ${item.title}`} onClick={() => dispatch(addToCart(item))}>+</button>
+                    </div>
                     <p>Unit price: ${item.price.toFixed(2)}</p>
                     <p>Subtotal: ${(item.price * item.quantity).toFixed(2)}</p>
                     <button
