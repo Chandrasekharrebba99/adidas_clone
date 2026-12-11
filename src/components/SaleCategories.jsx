@@ -26,7 +26,7 @@ const brandCategories = [
         imgUrl:"https://brand.assets.adidas.com/image/upload/f_auto,q_auto,fl_lossy/em_in_summer_wear_iwp_tile_d_04c921dbf0.jpg"
     },
 ]
-const SaleCategories = ()=>{
+const SaleCategories = ({ productCount })=>{
     return(
         <div className=""> 
             <div className="main-sale-catergories">
@@ -35,7 +35,7 @@ const SaleCategories = ()=>{
 
                 <OutletNav/>
                 <div>
-                    <h1>Shoes, Clothing & Accessories Sale: Up to 60% &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <br/>Off<span>[4603]</span></h1>
+                    <h1>Outlet products{productCount != null && <span> [{productCount}]</span>}</h1>
                 </div>
                 <div className="Sale-categories">
                     {brandCategories.map((item)=>{

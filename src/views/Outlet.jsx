@@ -34,7 +34,7 @@ const Outlet = () => {
   }
 
   return <div>
-    <SaleCategories/>
+    <SaleCategories productCount={status === 'succeeded' ? visibleItems.length : null} />
     <div>
       <div className='FilterContent'>
         
